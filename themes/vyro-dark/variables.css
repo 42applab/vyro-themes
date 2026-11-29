@@ -1,0 +1,209 @@
+/*
+ * Vyro Dark
+ * Calm dark palette for Perspective, inspired by modern product pages. Extends the built-in light theme
+ * so every component rule is present, then replaces the color system.
+ */
+
+:root {
+    /* Native controls (date inputs, scrollbars the browser draws) follow the theme. */
+    color-scheme: dark;
+
+    --white: #ffffff;
+    --black: #000000;
+
+    --red-10: #2c0b0b;
+    --red-20: #5c1214;
+    --red-30: #8a2020;
+    --red-50: #ff453a;
+    --red-60: #ff6961;
+    --red-90: #ffd1ce;
+
+    --neutral-10: #000000;
+    --neutral-20: #1c1c1e;
+    --neutral-30: #2c2c2e;
+    --neutral-40: #3a3a3c;
+    --neutral-50: #636366;
+    --neutral-60: #8e8e93;
+    --neutral-70: #aeaeb2;
+    --neutral-80: #d1d1d6;
+    --neutral-90: #f5f5f7;
+    --neutral-100: #ffffff;
+
+    --seq-1: #64d2ff;
+    --seq-2: #2997ff;
+    --seq-3: #0a84ff;
+    --seq-4: #409cff;
+    --seq-5: #8ec8ff;
+    --seq-6: #d6ebff;
+
+    --div-1: #0040dd;
+    --div-2: #0a84ff;
+    --div-3: #2997ff;
+    --div-4: #64d2ff;
+    --div-5: #b3e5ff;
+    --div-6: #d6ebff;
+    --div-7: #1c1c1e;
+    --div-8: #2c2c2e;
+    --div-9: #3a2a12;
+    --div-10: #ffd60a;
+    --div-11: #ffb340;
+    --div-12: #ff9f0a;
+    --div-13: #ff7a00;
+    --div-14: #ff6961;
+    --div-15: #ff453a;
+    --div-16: #d70015;
+
+    --qual-1: #0a84ff;
+    --qual-2: #64d2ff;
+    --qual-3: #63e6e2;
+    --qual-4: #bf5af2;
+    --qual-5: #ff375f;
+    --qual-6: #ff6961;
+    --qual-7: #30d158;
+    --qual-8: #5e5ce6;
+    --qual-9: #ff2d55;
+    --qual-10: #ff9f0a;
+
+    --containerRoot: #000000;
+    --container: #1c1c1e;
+    --containerNested: #2c2c2e;
+
+    --input: #2c2c2e;
+    --input--disabled: #3a3a3c;
+
+    --icon: #aeaeb2;
+    --icon--hover: #f5f5f7;
+    --icon--disabled: #636366;
+    --icon--selected: #ffffff;
+
+    --label: #f5f5f7;
+    --label--disabled: #8e8e93;
+
+    --border: rgba(255, 255, 255, 0.08);
+    --border--disabled: rgba(255, 255, 255, 0.04);
+    --containerBorder: none;
+
+    --boxShadow1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --boxShadow2: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --boxShadow3: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --boxShadow4: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --boxShadow5: 0 24px 60px rgba(0, 0, 0, 0.6);
+    --boxShadow--inset: none;
+
+    --callToAction: #2997ff;
+    --callToActionHighlight: rgba(41, 151, 255, 0.16);
+    --callToAction--hover: #47a9ff;
+    --callToAction--active: #0071e3;
+    --callToAction--activeAlt: rgba(41, 151, 255, 0.22);
+    --callToAction--activeAltInvis: #2997ff;
+    --callToAction--disabled: #3a3a3c;
+
+    --error: #ff453a;
+    --info: #0a84ff;
+    --infoSecondary: #0a3d73;
+    --warning: #ff9f0a;
+    --warningSecondary: #4d3000;
+    --success: #30d158;
+
+    --borderRadius: 10px;
+    --borderRadiusInput: 10px;
+
+    --opacity-25: rgba(0, 0, 0, 0.25);
+    --opacity-50: rgba(0, 0, 0, 0.50);
+    --opacity-85: rgba(0, 0, 0, 0.78);
+
+    --font-NotoSans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif;
+
+    --indicator: #30d158;
+    --indicatorOff: #0a2e18;
+
+    --checkbox--checked: #2997ff;
+    --checkbox--unchecked: #636366;
+    --checkbox--indeterminate: #2997ff;
+    --checkbox--disabled: #3a3a3c;
+
+    --progressLinearTrack--determinate: #3a3a3c;
+    --progressLinearTrack--indeterminate: #3a3a3c;
+    --progressLinearBar--determinate: #2997ff;
+    --progressLinearBar--indeterminate: #8e8e93;
+
+    --toggleSwitch--selected: #30d158;
+    --toggleSwitch--unselected: #3a3a3c;
+
+    --radio--selected: #2997ff;
+    --radio--unselected: #636366;
+    --radio--disabled: #3a3a3c;
+
+    --pipePrimaryFill: #2c2c2e;
+    --pipeSecondaryFill: #636366;
+    --pipeStroke: #aeaeb2;
+    --pipeSelectStroke: #2997ff;
+
+    --contextBackground: #2c2c2e;
+
+    --symbolFill--default: #2c2c2e;
+    --symbolFillAnimation--default: #636366;
+    --symbolStroke--default: #aeaeb2;
+    --symbolFill--running: #3a3a3c;
+    --symbolFillAnimation--running: #8e8e93;
+    --symbolStroke--running: #aeaeb2;
+    --symbolFill--stopped: #1c1c1e;
+    --symbolStroke--stopped: #8e8e93;
+    --symbolFill--faulted: #5c1214;
+    --symbolStroke--faulted: #ff6961;
+
+    --vyro-radius: 10px;
+    --vyro-space: 5px;
+    --vyro-component-margin: 5px;
+    --vyro-canvas: #000000;
+    --vyro-surface: #1c1c1e;
+    --vyro-surface-muted: #2c2c2e;
+    --vyro-card: #161616;
+    --vyro-card-strong: #1c1c1e;
+    --vyro-text: #f5f5f7;
+    --vyro-text-secondary: #a1a1a6;
+    --vyro-on-accent: #ffffff;
+    --vyro-separator: rgba(255, 255, 255, 0.08);
+    --vyro-fill: rgba(255, 255, 255, 0.06);
+    --vyro-fill-hover: rgba(255, 255, 255, 0.1);
+    --vyro-row: #1c1c1e;
+    --vyro-row-alt: #161618;
+    --vyro-row-hover: rgba(41, 151, 255, 0.12);
+    --vyro-row-selected: rgba(41, 151, 255, 0.22);
+    --vyro-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    --vyro-shadow-popover: 0 16px 48px rgba(0, 0, 0, 0.55);
+    --vyro-focus: 0 0 0 3px rgba(41, 151, 255, 0.4);
+    --vyro-scrollbar: rgba(255, 255, 255, 0.22);
+    --vyro-scrollbar-strong: rgba(255, 255, 255, 0.42);
+    --vyro-led-housing: #3a3a3c;
+    --vyro-header: #161618;
+
+    /* The Vyro look: corners, motion. Used by the vyro-* style classes and the control rules. */
+    --vyro-radius-card: 22px;
+    --vyro-radius-hero: 28px;
+    --vyro-radius-control: 12px;
+    --vyro-radius-pill: 999px;
+    --vyro-ease: 0.32s cubic-bezier(0.4, 0, 0.6, 1);
+    --vyro-page: #000000;
+    --vyro-card-raised: #1c1c1e;
+    --vyro-card-shadow: none;
+    --vyro-glass: rgba(66, 66, 69, 0.72);
+    --vyro-glass-on: rgba(255, 255, 255, 0.18);
+    --vyro-good: #30d158;
+    --vyro-bad: #ff453a;
+    --vyro-grad-1: linear-gradient(35deg, #2575dc 0%, #84c7e8 100%);
+    --vyro-grad-2: linear-gradient(35deg, #9666c7 0%, #cba0dc 100%);
+    --vyro-grad-3: linear-gradient(35deg, #6fe07a 0%, #b2e879 100%);
+    --vyro-grad-4: linear-gradient(35deg, #ff9f0a 0%, #ffd60a 100%);
+    --vyro-grad-5: linear-gradient(35deg, #ff375f 0%, #ff9eb1 100%);
+
+    /* Chart palette, read by Vyro Charts (look preset "vyro") for datasets without a color. */
+    --vyro-chart-1: #2997ff;
+    --vyro-chart-2: #30d158;
+    --vyro-chart-3: #ff9f0a;
+    --vyro-chart-4: #ff375f;
+    --vyro-chart-5: #bf5af2;
+    --vyro-chart-6: #40c8e0;
+    --vyro-chart-7: #ffd60a;
+    --vyro-chart-8: #64d2ff;
+}

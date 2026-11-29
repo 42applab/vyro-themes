@@ -1,0 +1,210 @@
+/*
+ * Vyro Light
+ * Calm light palette for Perspective, inspired by modern product pages. Extends the built-in light theme.
+ * Surfaces are separated by fill, not by solid borders.
+ */
+
+:root {
+    /* Native controls (date inputs, scrollbars the browser draws) follow the theme. */
+    color-scheme: light;
+
+    --white: #ffffff;
+    --black: #1d1d1f;
+
+    --red-20: #ffe5e3;
+    --red-30: #ffb1ab;
+    --red-50: #ff3b30;
+    --red-60: #d70015;
+    --red-90: #7a0010;
+
+    /* Neutrals. 10 stays the lightest so text drawn on an accent stays light. */
+    --neutral-10: #ffffff;
+    --neutral-20: #f5f5f7;
+    --neutral-30: #e8e8ed;
+    --neutral-40: #d2d2d7;
+    --neutral-50: #aeaeb2;
+    --neutral-60: #8e8e93;
+    --neutral-70: #6e6e73;
+    --neutral-80: #424245;
+    --neutral-90: #1d1d1f;
+    --neutral-100: #000000;
+
+    --seq-1: #64d2ff;
+    --seq-2: #2997ff;
+    --seq-3: #0071e3;
+    --seq-4: #0058b0;
+    --seq-5: #003e80;
+    --seq-6: #00264d;
+
+    --div-1: #003e80;
+    --div-2: #0058b0;
+    --div-3: #0071e3;
+    --div-4: #2997ff;
+    --div-5: #64d2ff;
+    --div-6: #b3e5ff;
+    --div-7: #e5f4ff;
+    --div-8: #f5f5f7;
+    --div-9: #fff4e5;
+    --div-10: #ffd8a8;
+    --div-11: #ffb340;
+    --div-12: #ff9f0a;
+    --div-13: #c93400;
+    --div-14: #a02600;
+    --div-15: #7a1c00;
+    --div-16: #4d1100;
+
+    --qual-1: #0071e3;
+    --qual-2: #5e5ce6;
+    --qual-3: #00a39a;
+    --qual-4: #bf5af2;
+    --qual-5: #ff375f;
+    --qual-6: #d70015;
+    --qual-7: #248a3d;
+    --qual-8: #0040dd;
+    --qual-9: #ff2d55;
+    --qual-10: #ff9f0a;
+
+    --containerRoot: #ffffff;
+    --container: #ffffff;
+    --containerNested: #f5f5f7;
+
+    --input: #f5f5f7;
+    --input--disabled: #e8e8ed;
+
+    --icon: #6e6e73;
+    --icon--hover: #1d1d1f;
+    --icon--disabled: #aeaeb2;
+    --icon--selected: #ffffff;
+
+    --label: #1d1d1f;
+    --label--disabled: #8e8e93;
+
+    --border: rgba(0, 0, 0, 0.08);
+    --border--disabled: rgba(0, 0, 0, 0.04);
+    --containerBorder: none;
+
+    --boxShadow1: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+    --boxShadow2: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
+    --boxShadow3: 0 8px 28px rgba(0, 0, 0, 0.08);
+    --boxShadow4: 0 12px 40px rgba(0, 0, 0, 0.12);
+    --boxShadow5: 0 18px 50px rgba(0, 0, 0, 0.16);
+    --boxShadow--inset: none;
+
+    --callToAction: #0071e3;
+    --callToActionHighlight: rgba(0, 113, 227, 0.08);
+    --callToAction--hover: #0077ed;
+    --callToAction--active: #0066cc;
+    --callToAction--activeAlt: rgba(0, 113, 227, 0.12);
+    --callToAction--activeAltInvis: #0071e3;
+    --callToAction--disabled: #d2d2d7;
+
+    --error: #d70015;
+    --info: #0071e3;
+    --infoSecondary: #b3d7ff;
+    --warning: #c93400;
+    --warningSecondary: #ffd8a8;
+    --success: #248a3d;
+
+    --borderRadius: 10px;
+    --borderRadiusInput: 10px;
+
+    --opacity-25: rgba(0, 0, 0, 0.25);
+    --opacity-50: rgba(0, 0, 0, 0.50);
+    --opacity-85: rgba(0, 0, 0, 0.72);
+
+    --font-NotoSans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Segoe UI", sans-serif;
+
+    --indicator: #30d158;
+    --indicatorOff: #0a2e18;
+
+    --checkbox--checked: #0071e3;
+    --checkbox--unchecked: #c7c7cc;
+    --checkbox--indeterminate: #0071e3;
+    --checkbox--disabled: #d2d2d7;
+
+    --progressLinearTrack--determinate: #e8e8ed;
+    --progressLinearTrack--indeterminate: #e8e8ed;
+    --progressLinearBar--determinate: #0071e3;
+    --progressLinearBar--indeterminate: #8e8e93;
+
+    --toggleSwitch--selected: #34c759;
+    --toggleSwitch--unselected: #e8e8ed;
+
+    --radio--selected: #0071e3;
+    --radio--unselected: #c7c7cc;
+    --radio--disabled: #d2d2d7;
+
+    --pipePrimaryFill: #f5f5f7;
+    --pipeSecondaryFill: #d2d2d7;
+    --pipeStroke: #6e6e73;
+    --pipeSelectStroke: #0071e3;
+
+    --contextBackground: #ffffff;
+
+    --symbolFill--default: #f5f5f7;
+    --symbolFillAnimation--default: #d2d2d7;
+    --symbolStroke--default: #6e6e73;
+    --symbolFill--running: #ffffff;
+    --symbolFillAnimation--running: #d2d2d7;
+    --symbolStroke--running: #6e6e73;
+    --symbolFill--stopped: #e8e8ed;
+    --symbolStroke--stopped: #6e6e73;
+    --symbolFill--faulted: #ffe5e3;
+    --symbolStroke--faulted: #d70015;
+
+    /* Vyro tokens used by the shared component sheet. */
+    --vyro-radius: 10px;
+    --vyro-space: 5px;
+    --vyro-component-margin: 5px;
+    --vyro-canvas: #ffffff;
+    --vyro-surface: #ffffff;
+    --vyro-surface-muted: #f5f5f7;
+    --vyro-card: #f5f5f7;
+    --vyro-card-strong: #e8e8ed;
+    --vyro-text: #1d1d1f;
+    --vyro-text-secondary: #6e6e73;
+    --vyro-on-accent: #ffffff;
+    --vyro-separator: rgba(0, 0, 0, 0.06);
+    --vyro-fill: rgba(0, 0, 0, 0.04);
+    --vyro-fill-hover: rgba(0, 0, 0, 0.06);
+    --vyro-row: #ffffff;
+    --vyro-row-alt: #f5f5f7;
+    --vyro-row-hover: rgba(0, 113, 227, 0.06);
+    --vyro-row-selected: rgba(0, 113, 227, 0.12);
+    --vyro-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+    --vyro-shadow-popover: 0 12px 40px rgba(0, 0, 0, 0.14);
+    --vyro-focus: 0 0 0 3px rgba(0, 113, 227, 0.28);
+    --vyro-scrollbar: rgba(0, 0, 0, 0.22);
+    --vyro-scrollbar-strong: rgba(0, 0, 0, 0.42);
+    --vyro-led-housing: #1d1d1f;
+    --vyro-header: #f5f5f7;
+
+    /* The Vyro look: corners, motion. Used by the vyro-* style classes and the control rules. */
+    --vyro-radius-card: 22px;
+    --vyro-radius-hero: 28px;
+    --vyro-radius-control: 12px;
+    --vyro-radius-pill: 999px;
+    --vyro-ease: 0.32s cubic-bezier(0.4, 0, 0.6, 1);
+    --vyro-page: #f5f5f7;
+    --vyro-card-raised: #ffffff;
+    --vyro-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.08);
+    --vyro-glass: rgba(232, 232, 237, 0.72);
+    --vyro-glass-on: #ffffff;
+    --vyro-good: #248a3d;
+    --vyro-bad: #d70015;
+    --vyro-grad-1: linear-gradient(35deg, #0058d0 0%, #38a3ff 100%);
+    --vyro-grad-2: linear-gradient(35deg, #7a3fe0 0%, #c28bff 100%);
+    --vyro-grad-3: linear-gradient(35deg, #14853b 0%, #4fcf78 100%);
+    --vyro-grad-4: linear-gradient(35deg, #d9480f 0%, #ffa726 100%);
+    --vyro-grad-5: linear-gradient(35deg, #d6245a 0%, #ff7a9c 100%);
+
+    /* Chart palette, read by Vyro Charts (look preset "vyro") for datasets without a color. */
+    --vyro-chart-1: #0071e3;
+    --vyro-chart-2: #30b158;
+    --vyro-chart-3: #ff9f0a;
+    --vyro-chart-4: #ff375f;
+    --vyro-chart-5: #8e5cf7;
+    --vyro-chart-6: #00a39a;
+    --vyro-chart-7: #c9a500;
+    --vyro-chart-8: #32ade6;
+}

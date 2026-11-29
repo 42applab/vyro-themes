@@ -1,0 +1,1188 @@
+/*
+ * Vyro component sheet.
+ * Loaded after the built-in light theme, so these rules replace its chrome.
+ * Color comes from --vyro-* tokens declared in vyro-light and vyro-dark.
+ * Radius is 5px. Surfaces are separated by fill and shadow, not solid borders.
+ */
+
+:focus {
+    outline: none;
+}
+
+::selection {
+    background: var(--callToActionHighlight);
+    color: var(--vyro-text);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--vyro-canvas);
+    color: var(--vyro-text);
+}
+
+/*
+ * Default space around every Perspective component.
+ * vyro-light and vyro-dark use 5px. vyro-tight-light and vyro-tight-dark use 2px.
+ * A margin set on the component style replaces this, because that value is inline.
+ * The page, dock, and popup roots stay flush so they do not add a scrollbar.
+ */
+[data-component] {
+    margin: var(--vyro-component-margin);
+}
+
+.ia_container--root,
+.center.view-parent > [data-component],
+.content-wrapper.view-parent > [data-component],
+.popup-body.view-parent > [data-component] {
+    margin: 0;
+}
+
+/*
+ * Scrollbars: no track, no arrows, only a thin rounded thumb. It is hidden until the pointer is
+ * over the scrolling box (or the box has focus), then it fades in; it darkens while dragged.
+ * Firefox and current Chrome use scrollbar-color; Safari and older Chrome use the
+ * ::-webkit-scrollbar rules.
+ */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+*:hover,
+*:focus-within {
+    scrollbar-color: var(--vyro-scrollbar) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-corner {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+::-webkit-scrollbar-thumb {
+    min-height: 32px;
+    min-width: 32px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-color: transparent;
+    background-clip: padding-box;
+}
+
+:hover::-webkit-scrollbar-thumb,
+:focus-within::-webkit-scrollbar-thumb {
+    background-color: var(--vyro-scrollbar);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+    background-color: var(--vyro-scrollbar-strong);
+}
+
+/* Page background. Light themes are #ffffff. Dark themes are #000000. */
+
+body,
+.ia_container--root {
+    background-color: var(--vyro-canvas);
+}
+
+/* Flex containers stay clear until a card class is applied. */
+
+@keyframes vyro-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.flex-container {
+    background-color: transparent;
+    box-shadow: none;
+    animation: vyro-fade-in 0.5s ease;
+}
+
+/*
+ * container-card: a quiet surface, a little off the page color.
+ * container-card-strong: the same card, one step easier to see.
+ * Both use a 14px corner radius and the theme margin (5px, or 2px on the tight themes).
+ * Set the component style margin to replace that margin.
+ */
+.psc-container-card,
+.psc-container-card-strong {
+    border-radius: 14px;
+    margin: var(--vyro-component-margin);
+}
+
+.psc-container-card {
+    background-color: var(--vyro-card);
+}
+
+.psc-container-card-strong {
+    background-color: var(--vyro-card-strong);
+}
+
+.center.view-parent > [data-component].psc-container-card,
+.center.view-parent > [data-component].psc-container-card-strong,
+.content-wrapper.view-parent > [data-component].psc-container-card,
+.content-wrapper.view-parent > [data-component].psc-container-card-strong,
+.popup-body.view-parent > [data-component].psc-container-card,
+.popup-body.view-parent > [data-component].psc-container-card-strong,
+.ia_container--root.psc-container-card,
+.ia_container--root.psc-container-card-strong {
+    margin: var(--vyro-component-margin);
+}
+
+.ia_container--secondary {
+    background-color: var(--vyro-surface);
+    border-radius: var(--vyro-radius);
+}
+
+/* Buttons */
+
+.ia_button--primary,
+.ia_button--secondary,
+.ia_multiStateButton__button,
+.ia_oneShotButtonComponent {
+    border: none;
+    border-radius: var(--vyro-radius-pill);
+    box-shadow: none;
+    font-weight: 500;
+    transition: background-color var(--vyro-ease), color var(--vyro-ease);
+}
+
+.ia_button--primary {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+}
+
+.ia_button--primary:enabled:hover {
+    background-color: var(--callToAction--hover);
+    box-shadow: none;
+}
+
+.ia_button--primary:enabled:active {
+    background-color: var(--callToAction--active);
+    border: none;
+    box-shadow: none;
+}
+
+.ia_button--primary:focus-visible,
+.ia_button--secondary:focus-visible,
+.ia_inputField:focus,
+.ia_textArea:focus,
+.ia_dropdown--active,
+.ia_dropdown--focused,
+.ia_select:focus-within,
+.ia_dateTimePickerComponent:focus-within {
+    outline: none;
+    box-shadow: var(--vyro-focus);
+}
+
+.ia_button--primary--disabled,
+.ia_button--secondary--disabled {
+    border: none;
+    box-shadow: none;
+    background-color: var(--callToAction--disabled);
+    color: var(--vyro-text-secondary);
+}
+
+.ia_button--secondary {
+    background-color: var(--vyro-fill);
+    color: var(--vyro-text);
+}
+
+.ia_button--secondary:enabled:hover {
+    background-color: var(--vyro-fill-hover);
+    box-shadow: none;
+}
+
+.ia_button--secondary:enabled:active {
+    box-shadow: none;
+}
+
+.ia_multiStateButton__button--primary--selected,
+.ia_multiStateButton__button--secondary--selected {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+    border-radius: var(--vyro-radius);
+}
+
+.ia_multiStateButton__button--primary--unselected,
+.ia_multiStateButton__button--secondary--unselected {
+    background-color: var(--vyro-fill);
+    color: var(--vyro-text);
+    border-radius: var(--vyro-radius);
+}
+
+/* Fields */
+
+.ia_inputField,
+.ia_textArea,
+.ia_dropdown,
+.ia_select,
+.ia_dateTimePickerComponent,
+.ia_dateTimeInputComponent,
+.ia_numericEntryFieldComponent,
+.ia_passwordFieldComponent {
+    border: none;
+    border-radius: var(--vyro-radius-control);
+    background-color: var(--input);
+    color: var(--vyro-text);
+    box-shadow: none;
+}
+
+.ia_inputField:disabled,
+.ia_textArea:disabled,
+.ia_dropdown--disabled,
+.ia_select--disabled,
+.ia_dateTimePickerComponent--disabled {
+    border: none;
+    background-color: var(--input--disabled);
+    color: var(--label--disabled);
+    box-shadow: none;
+}
+
+.ia_dropdown__optionsModal,
+.ia_dropdown__valuePill,
+.ia_numericEntryFieldComponent__modal {
+    border: none;
+    border-radius: var(--vyro-radius-control);
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow-popover);
+}
+
+.ia_dropdown__option {
+    border-radius: var(--vyro-radius);
+    margin: 2px var(--vyro-space);
+}
+
+.ia_dropdown__option--focused:not(.ia_dropdown__option--selected),
+.ia_dropdown__option--focused:not(.ia_dropdown__option--disabled) {
+    background-color: var(--callToActionHighlight);
+}
+
+.ia_dropdown__option.ia_dropdown__option--selected {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+}
+
+/* Toggle, slider, progress, checkbox, radio */
+
+.ia_toggleSwitch__track {
+    filter: none;
+    border-radius: 999px;
+    background-color: var(--toggleSwitch--unselected);
+}
+
+.ia_toggleSwitch__track--selected {
+    opacity: 1;
+    background-color: var(--toggleSwitch--selected);
+}
+
+.ia_toggleSwitch__thumb {
+    border: none;
+    background-color: var(--vyro-surface);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+.ia_toggleSwitch__thumb--selected {
+    background-color: var(--vyro-on-accent);
+}
+
+.ia_toggleSwitch__thumb:hover,
+.ia_toggleSwitch__thumb--selected:hover {
+    border: none;
+    filter: none;
+}
+
+.ia_slider__rail {
+    background-color: var(--vyro-fill-hover);
+    border-radius: 999px;
+}
+
+.ia_slider__track {
+    border-radius: 999px;
+    background-color: var(--callToAction);
+}
+
+.ia_slider__handle {
+    border: none;
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow);
+}
+
+.ia_slider__handle:hover,
+.ia_slider__handle:active,
+.ia_slider__handle:focus {
+    border: none;
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-focus);
+}
+
+.ia_slider__step__dot {
+    border: none;
+    background-color: var(--vyro-text-secondary);
+}
+
+.ia_slider__step__dot--active {
+    background-color: var(--callToAction);
+}
+
+.ia_progressBar__track {
+    border: none;
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: var(--progressLinearTrack--determinate);
+}
+
+.ia_progressBar__bar,
+.ia_progressBar__bar--determinate {
+    background-color: var(--callToAction);
+    border-radius: 999px;
+}
+
+/* Tables */
+
+.ia_tableComponent,
+.ia_alarmStatusTableComponent,
+.ia_alarmJournalTableComponent,
+.ia_alarmTableComponent,
+.ia_powerChartComponent,
+.ia_equipmentScheduleComponent,
+.ia_reportViewerComponent,
+.ia_reportViewerComponent__pdfDocument {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow);
+    overflow: hidden;
+}
+
+.ia_table__headContainer,
+.ia_table__footContainer {
+    background-color: var(--vyro-header);
+    box-shadow: none;
+    color: var(--vyro-text-secondary);
+}
+
+.ia_table__body {
+    background-color: var(--vyro-surface);
+}
+
+.ia_table__body__row--even {
+    background-color: var(--vyro-row);
+}
+
+.ia_table__body__row--odd {
+    background-color: var(--vyro-row-alt);
+}
+
+.ia_tableComponent__body__row--hovered {
+    background-color: var(--vyro-row-hover);
+    color: var(--vyro-text);
+}
+
+.ia_tableComponent__selection,
+.ia_alarmStatusTableComponent__selection,
+.ia_alarmJournalTableComponent__selection {
+    background-color: var(--vyro-row-selected);
+    border: none;
+}
+
+.ia_tableComponent__selection--root,
+.ia_tableComponent__editableCell {
+    border: none;
+    box-shadow: var(--vyro-focus);
+    background-color: var(--vyro-surface);
+}
+
+.ia_tableComponent__filterContainer,
+.ia_pager {
+    background-color: var(--vyro-header);
+    box-shadow: none;
+    color: var(--vyro-text-secondary);
+}
+
+.ia_pager__page {
+    border-radius: var(--vyro-radius);
+}
+
+.ia_pager__page--active {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+}
+
+.ia_pager__jump {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--input);
+}
+
+/* Tabs */
+
+.ia_tabContainerComponent__content {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--vyro-surface);
+}
+
+.ia_tabContainerComponent__tab--classic,
+.ia_tabContainerComponent__tab--classic:first-child,
+.ia_tabContainerComponent__tab--classic--active,
+.ia_tabContainerComponent__tabMenuRight--classic,
+.ia_tabContainerComponent__tab--modern,
+.ia_tabContainerComponent__tabMenuRight--modern {
+    border: none;
+    box-shadow: none;
+}
+
+.ia_tabContainerComponent__tab--classic {
+    margin: var(--vyro-space);
+    border-radius: var(--vyro-radius);
+    background-color: transparent;
+    color: var(--vyro-text-secondary);
+}
+
+.ia_tabContainerComponent__tab--classic--active {
+    background-color: var(--vyro-surface);
+    color: var(--vyro-text);
+    box-shadow: var(--vyro-shadow);
+}
+
+.ia_tabContainerComponent__tab--classic--disabled,
+.ia_tabContainerComponent__tab--modern--disabled {
+    background-color: transparent;
+    color: var(--vyro-text-secondary);
+    opacity: 0.45;
+}
+
+.ia_tabContainerComponent__tab--modern {
+    color: var(--vyro-text-secondary);
+    background-color: transparent;
+}
+
+.ia_tabContainerComponent__tab--modern--active {
+    color: var(--callToAction);
+    box-shadow: inset 0 -2px 0 var(--callToAction);
+}
+
+/* Menus and trees */
+
+.ia_horizontalMenuComponent,
+.ia_horizontalMenuComponent__modal,
+.ia_horizontalMenuComponent__modal .ia_horizontalMenuComponent__item,
+.ia_menuTreeComponent__item,
+.ia_menuTreeComponent__backAction,
+.ia_accordionComponent,
+.ia_accordionComponent__body,
+.ia_accordionComponent__header {
+    border: none;
+}
+
+.ia_horizontalMenuComponent {
+    background-color: var(--vyro-surface);
+}
+
+.ia_horizontalMenuComponent__item {
+    background-color: transparent;
+    color: var(--vyro-text-secondary);
+    border-radius: var(--vyro-radius);
+}
+
+.ia_horizontalMenuComponent__item--active {
+    color: var(--callToAction);
+    font-weight: 600;
+}
+
+.ia_horizontalMenuComponent__item__leftItem,
+.ia_horizontalMenuComponent__item__rightItem,
+.ia_horizontalMenuComponent__item__leftItem--active,
+.ia_horizontalMenuComponent__item__rightItem--active {
+    border-color: transparent;
+}
+
+.ia_menuTreeComponent__item,
+.ia_treeComponent__node,
+.ia_tagBrowseTreeComponent__tree {
+    border-radius: var(--vyro-radius);
+}
+
+.ia_menuTreeComponent__item:not(.ia_menuTreeComponent__header):hover,
+.ia_treeComponent__node:hover:not(.ia_treeComponent__node--selected) {
+    filter: none;
+    background-color: var(--vyro-fill-hover);
+}
+
+.ia_treeComponent__node--selected {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+    font-weight: 600;
+}
+
+.ia_menuTreeComponent__backAction {
+    background-color: var(--vyro-fill);
+    color: var(--vyro-text);
+    text-transform: none;
+    border-radius: var(--vyro-radius);
+}
+
+.ia_accordionComponent {
+    background-color: var(--vyro-surface);
+    border-radius: var(--vyro-radius);
+    overflow: hidden;
+}
+
+.ia_accordionComponent__header:hover {
+    filter: none;
+    background-color: var(--vyro-fill-hover);
+}
+
+/* Popups, menus, tooltips */
+
+.ia_popup,
+.ia_componentModal,
+.ia_contextMenu,
+.ia_componentContextMenu,
+.ia_componentTooltip,
+.ia_fileUploadComponent--mobile__popup {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--vyro-surface);
+    color: var(--vyro-text);
+    box-shadow: var(--vyro-shadow-popover);
+}
+
+.ia_popup__header {
+    border: none;
+    background-color: transparent;
+    color: var(--vyro-text);
+}
+
+.ia_componentTooltip {
+    background-color: var(--vyro-led-housing);
+    color: var(--vyro-on-accent);
+}
+
+.ia_componentContextMenu__item,
+.ia_contextMenu {
+    border-radius: var(--vyro-radius);
+}
+
+/* Dashboard, upload, schedule, charts, media */
+
+.ia_dashboardComponent,
+.ia_dashboardComponent__widget,
+.ia_dashboardComponent__widget__head,
+.ia_fileUploadComponent,
+.ia_fileUploadComponent--tablet,
+.ia_fileUploadComponent--mobile,
+.ia_signaturePadComponent,
+.ia_videoPlayerComponent,
+.ia_videoPlayerComponent__controlContainer,
+.ia_dateRangePicker,
+.ia_dateRangeTimePicker,
+.ia_tagBrowser__noResultsDisplay,
+.ia_tagBrowser__loadingDisplay {
+    border: none;
+    border-radius: var(--vyro-radius);
+}
+
+.ia_dashboardComponent {
+    background-color: var(--vyro-canvas);
+    box-shadow: none;
+}
+
+.ia_dashboardComponent__widget {
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow);
+    overflow: hidden;
+}
+
+.ia_dashboardComponent__widget__head {
+    background-color: var(--vyro-header);
+}
+
+.ia_dashboardComponent__movingWidgetPlaceholder,
+.ia_fileUploadComponent,
+.ia_fileUploadComponent--tablet,
+.ia_fileUploadComponent--mobile {
+    border: none;
+    background-color: var(--vyro-fill);
+}
+
+.ia_fileUploadComponent--dragTarget,
+.ia_dashboardComponent__widget--editing,
+.ia_dashboardComponent__widget--configuring {
+    box-shadow: var(--vyro-focus);
+}
+
+.ia_equipmentScheduleComponent__scheduleEvent,
+.ia_equipmentScheduleComponent__actionButton,
+.ia_equipmentScheduleComponent__selectedPlaceHolder {
+    border-radius: var(--vyro-radius);
+}
+
+.ia_equipmentScheduleComponent__gridSpace__gridCell,
+.ia_equipmentScheduleComponent__gridSpace__gridCell--hover,
+.ia_equipmentScheduleComponent__groupingHeader {
+    border: none;
+}
+
+.ia_powerChartComponent__settings,
+.ia_powerChartComponent__chart__popupMenu,
+.ia_powerChartComponent__chartOptionBar__popupMenu,
+.ia_powerChartComponent__penDataDisplay {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--vyro-surface);
+}
+
+.ia_powerChartComponent__settings__tab--active {
+    color: var(--callToAction);
+    box-shadow: inset 0 -2px 0 var(--callToAction);
+}
+
+.ia_ledComponent__background {
+    fill: var(--vyro-led-housing);
+}
+
+.ia_splitContainerComponent--split__handle,
+.ia_splitContainerComponent--split__handle__designer {
+    border: none;
+    background-color: var(--vyro-fill-hover);
+    border-radius: var(--vyro-radius);
+}
+
+.ia_reportViewerComponent__actionBar,
+.ia_reportViewerComponent__pdfDocument,
+.ia_signaturePadComponent__actionBar,
+.ia_videoPlayerComponent__controlContainer {
+    border: none;
+    background-color: var(--vyro-header);
+}
+
+.ia_alarmTableComponent__toolbar,
+.ia_alarmTableComponent__foot,
+.ia_alarmStatusTableComponent__alarmNotesRequiredModal__foot {
+    border: none;
+    background-color: var(--vyro-header);
+}
+
+.ia_alarmTableComponent__preFilterPill,
+.ia_alarmTableComponent__toolbar__tab {
+    border: none;
+    border-radius: var(--vyro-radius);
+    background-color: var(--vyro-fill);
+}
+
+/*
+ * The Vyro look: style classes for pages with big type and soft cards.
+ * Type the name (without "psc-") into a component's style classes, for example "vyro-card".
+ *
+ *   vyro-page        on the view root: the page color behind the cards
+ *   vyro-card        a raised card: white with a soft shadow in light, grey without one in dark
+ *   vyro-card-hero   add to vyro-card for a large card: bigger corners and padding
+ *   vyro-glass       a translucent bar (tab bars, floating toolbars)
+ *   vyro-pill        a full-round box for a group of small controls
+ *   vyro-hero, vyro-title, vyro-eyebrow, vyro-lead, vyro-caption   text sizes for labels
+ *   vyro-stat        a big number; add vyro-grad-1 ... vyro-grad-5 for a gradient
+ *   vyro-good, vyro-bad   small trend text
+ *
+ * Do not put vyro-glass on a container that holds a popup-like child or a slider: a blurred
+ * box re-anchors fixed children and breaks slider dragging.
+ */
+
+.psc-vyro-page,
+.ia_container--root.psc-vyro-page {
+    background-color: var(--vyro-page);
+}
+
+.psc-vyro-card {
+    background-color: var(--vyro-card-raised);
+    border: none;
+    border-radius: var(--vyro-radius-card);
+    box-shadow: var(--vyro-card-shadow);
+    padding: 14px 16px 12px;
+}
+
+.psc-vyro-card-hero {
+    border-radius: var(--vyro-radius-hero);
+    padding: 20px 22px 14px;
+}
+
+.psc-vyro-glass {
+    background-color: var(--vyro-glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-radius: var(--vyro-radius-hero);
+    padding: 5px;
+}
+
+.psc-vyro-pill {
+    background-color: var(--vyro-card-raised);
+    border-radius: var(--vyro-radius-pill);
+    box-shadow: var(--vyro-card-shadow);
+    padding: 4px 8px 4px 14px;
+}
+
+.psc-vyro-hero {
+    color: var(--vyro-text);
+    font-size: clamp(34px, 4.6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+}
+
+.psc-vyro-title {
+    color: var(--vyro-text);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.psc-vyro-eyebrow {
+    color: var(--vyro-text-secondary);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.psc-vyro-lead {
+    color: var(--vyro-text-secondary);
+    font-size: 19px;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+.psc-vyro-caption {
+    color: var(--vyro-text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.psc-vyro-stat {
+    color: var(--vyro-text);
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.psc-vyro-grad-1,
+.psc-vyro-grad-2,
+.psc-vyro-grad-3,
+.psc-vyro-grad-4,
+.psc-vyro-grad-5 {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    align-self: flex-start;
+}
+
+.psc-vyro-grad-1 { background-image: var(--vyro-grad-1); }
+.psc-vyro-grad-2 { background-image: var(--vyro-grad-2); }
+.psc-vyro-grad-3 { background-image: var(--vyro-grad-3); }
+.psc-vyro-grad-4 { background-image: var(--vyro-grad-4); }
+.psc-vyro-grad-5 { background-image: var(--vyro-grad-5); }
+
+.psc-vyro-good { color: var(--vyro-good); font-size: 12px; font-weight: 600; }
+.psc-vyro-bad { color: var(--vyro-bad); font-size: 12px; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+    .flex-container {
+        animation: none;
+    }
+
+    .ia_button--primary,
+    .ia_button--secondary,
+    .ia_multiStateButton__button,
+    .ia_oneShotButtonComponent {
+        transition: none;
+    }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * The Vyro look, component by component. Loaded last, so it wins over the rules above.
+ * Corners: fields 10px, lists and pop-overs 14px, large boxes (tables, pickers) 16px.
+ * ---------------------------------------------------------------------------
+ */
+
+/* Links */
+a,
+[data-component="ia.navigation.link"] a {
+    color: var(--callToAction);
+    text-decoration: none;
+}
+
+a:hover,
+[data-component="ia.navigation.link"] a:hover {
+    text-decoration: underline;
+}
+
+/* Fields: one height of rounding and a soft focus ring */
+.ia_inputField,
+.ia_textArea,
+.ia_dropdown,
+.ia_select,
+.ia_dateTimeInputComponent,
+.ia_numericEntryFieldComponent,
+.ia_passwordFieldComponent,
+.ia_BarcodeScannerInputComponent {
+    border: none;
+    border-radius: 10px;
+    background-color: var(--input);
+    color: var(--vyro-text);
+    /* A hairline keeps a field visible on a card of the same grey. */
+    box-shadow: inset 0 0 0 1px var(--vyro-separator);
+    transition: box-shadow var(--vyro-ease), background-color var(--vyro-ease);
+}
+
+.ia_BarcodeScannerInputComponent {
+    border: 1px dashed var(--vyro-separator);
+}
+
+.ia_inputField:focus,
+.ia_textArea:focus,
+.ia_dropdown--focused,
+.ia_dropdown--active,
+.ia_numericEntryFieldComponent:focus-within,
+.ia_passwordFieldComponent:focus-within {
+    box-shadow: inset 0 0 0 1px var(--callToAction), var(--vyro-focus);
+}
+
+.ia_passwordFieldComponent__visibilityIcon,
+.ia_dropdown__expandIcon,
+.ia_select__dropdownIcon {
+    fill: var(--vyro-text-secondary);
+    color: var(--vyro-text-secondary);
+}
+
+/* Dropdown: rounded field, pill values, a floating list with rounded rows */
+.ia_dropdown {
+    padding-left: 4px;
+}
+
+.ia_dropdown__valuePill {
+    border: none;
+    border-radius: 999px;
+    background-color: var(--vyro-fill-hover);
+    box-shadow: none;
+    color: var(--vyro-text);
+    padding: 2px 4px 2px 10px;
+}
+
+.ia_dropdown__removeValueIcon {
+    fill: var(--vyro-text-secondary);
+}
+
+.ia_componentModal.ia_dropdown__optionsModal,
+.ia_dropdown__optionsModal {
+    border: none;
+    border-radius: 14px;
+    padding: 6px;
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow-popover);
+    overflow: hidden auto;
+}
+
+.ia_dropdown__option {
+    margin: 1px 0;
+    padding-left: 10px;
+    border-radius: 8px;
+    color: var(--vyro-text);
+    transition: background-color 0.15s ease;
+}
+
+.ia_dropdown__option--focused:not(.ia_dropdown__option--selected) {
+    background-color: var(--vyro-fill-hover);
+}
+
+.ia_dropdown__option.ia_dropdown__option--selected,
+.ia_dropdown__option.ia_dropdown__option--selected.ia_dropdown__option--focused {
+    background-color: var(--callToActionHighlight);
+    color: var(--callToAction);
+    font-weight: 600;
+}
+
+.ia_dropdown__search {
+    border-radius: 8px;
+    background-color: var(--input);
+}
+
+/* Buttons and the segmented multi-state button */
+.ia_button--primary,
+.ia_button--secondary,
+.ia_oneShotButtonComponent {
+    border-radius: 999px;
+}
+
+.ia_multiStateButton__button {
+    border-radius: 999px;
+}
+
+/* Checkbox and radio: accent when on, quiet when off */
+.ia_checkbox__checkedIcon,
+.ia_radio__selectedIcon {
+    fill: var(--callToAction);
+    color: var(--callToAction);
+}
+
+.ia_checkbox__uncheckedIcon,
+.ia_radio__unselectedIcon {
+    fill: var(--vyro-text-secondary);
+    color: var(--vyro-text-secondary);
+}
+
+/* Slider labels */
+.ia_slider__mark__text {
+    color: var(--vyro-text-secondary);
+    font-size: 11px;
+}
+
+/* Tables: one rounded surface, a quiet header, hairline rows */
+.ia_tableComponent,
+.ia_alarmStatusTableComponent,
+.ia_alarmJournalTableComponent,
+.ia_powerChartComponent,
+.ia_equipmentScheduleComponent {
+    border-radius: 16px;
+    box-shadow: none;
+    background-color: var(--vyro-surface);
+}
+
+.ia_table__headContainer,
+.ia_table__head,
+.ia_table__head__header__cell,
+.ia_table__footContainer {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.ia_table__head__header__cell {
+    color: var(--vyro-text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--vyro-separator);
+}
+
+.ia_table__body,
+.ia_table__body__row--even,
+.ia_table__body__row--odd {
+    background-color: transparent;
+}
+
+.ia_table__cell {
+    border: none;
+    border-bottom: 1px solid var(--vyro-separator);
+}
+
+.ia_tableComponent__body__row--hovered,
+.ia_table__body__row:hover {
+    background-color: var(--vyro-fill);
+}
+
+.ia_pager {
+    background-color: transparent;
+}
+
+.ia_pager__page {
+    border-radius: 999px;
+    min-width: 26px;
+}
+
+.ia_pager__page--active {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+}
+
+.ia_alarmTableComponent__toolbar,
+.ia_alarmTableComponent__foot {
+    background-color: transparent;
+}
+
+.ia_alarmTableComponent__preFilterPill,
+.ia_alarmTableComponent__toolbar__tab {
+    border-radius: 999px;
+}
+
+/* Trees and menus: rounded rows */
+.ia_treeComponent__node,
+.ia_menuTreeComponent__item,
+.ia_tagBrowseTreeComponent__tree,
+.ia_horizontalMenuComponent__item {
+    border-radius: 8px;
+}
+
+.ia_treeComponent__node--selected {
+    background-color: var(--callToActionHighlight);
+    color: var(--callToAction);
+}
+
+.ia_horizontalMenuComponent {
+    border-radius: 14px;
+    background-color: var(--vyro-surface);
+}
+
+.ia_horizontalMenuComponent__modal {
+    border-radius: 14px;
+    padding: 6px;
+    background-color: var(--vyro-surface);
+    box-shadow: var(--vyro-shadow-popover);
+}
+
+.ia_tagBrowseTreeComponent {
+    border-radius: 16px;
+    background-color: var(--vyro-surface);
+}
+
+.ia_tagBrowser__noResultsDisplay,
+.ia_tagBrowser__loadingDisplay {
+    background-color: transparent;
+}
+
+/* Accordion, tabs, split, dashboard */
+.ia_accordionComponent {
+    border-radius: 14px;
+}
+
+.ia_accordionComponent__header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--vyro-separator);
+}
+
+.ia_tabContainerComponent__content {
+    border-radius: 14px;
+}
+
+.ia_tabContainerComponent__tab--classic {
+    border-radius: 999px;
+}
+
+.ia_dashboardComponent {
+    border-radius: 16px;
+}
+
+.ia_dashboardComponent__widget {
+    border-radius: 14px;
+}
+
+/* Date and time: a rounded calendar with round day tiles */
+.ia_dateTimePicker,
+.ia_dateRangePicker,
+.ia_dateTimePickerComponent {
+    border: none;
+    border-radius: 16px;
+    background-color: var(--vyro-surface);
+    color: var(--vyro-text);
+}
+
+.ia_dateRangePicker__calendar__dayTile {
+    border-radius: 999px;
+    border: none;
+}
+
+.ia_dateRangePicker__calendar__dayTile:hover:not(.ia_dateRangePicker__calendar__dayTile--fillerTile) {
+    background-color: var(--vyro-fill-hover);
+}
+
+.ia_dateRangePicker__calendar__dayTile--selected,
+.ia_dateRangePicker__calendar__dayTile--active,
+.iaDayTile.selected {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+}
+
+.ia_dateRangePicker__pagerArrow {
+    border-radius: 999px;
+}
+
+.ia_dateRangePicker .ia_select,
+.ia_timeInput--buttonMode,
+.iaTimePickerInput {
+    border-radius: 8px;
+    background-color: var(--input);
+    border: none;
+}
+
+/* Pop-overs: popups, modals, context menus, tooltips */
+.ia_popup,
+.ia_componentModal,
+.ia_contextMenu,
+.ia_componentContextMenu {
+    border-radius: 16px;
+}
+
+.ia_componentContextMenu__item {
+    border-radius: 8px;
+}
+
+.ia_componentTooltip {
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+/* Signature pad, file upload, media */
+.ia_signaturePadComponent,
+.ia_fileUploadComponent,
+.ia_fileUploadComponent--tablet,
+.ia_fileUploadComponent--mobile,
+.ia_videoPlayerComponent {
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.ia_fileUploadComponent {
+    border: 1px dashed var(--vyro-separator);
+}
+
+/* Progress, LED */
+.ia_progressBar__track {
+    background-color: var(--vyro-fill-hover);
+}
+
+.ia_ledComponent__background {
+    rx: 12px;
+}
+
+/* Built-in charts (amCharts and Power Chart) take the theme text and surface colors */
+[data-component^="ia.chart."] text {
+    fill: var(--vyro-text-secondary);
+}
+
+[data-component^="ia.chart."] {
+    border-radius: 14px;
+}
+
+
+/* Perspective writes the selected state of a multi-state button as "mutliStateButton" (sic),
+   so the rules for the correct spelling above never match it. */
+.ia_mutliStateButton__button--primary--selected,
+.ia_mutliStateButton__button--secondary--selected {
+    background-color: var(--callToAction);
+    color: var(--vyro-on-accent);
+    font-weight: 600;
+}
+
+/* amCharts (XY, pie, gauge) paint a white plot background; let the card show through. */
+[data-component^="ia.chart."] g[fill="#ffffff"] > rect {
+    fill: transparent;
+}

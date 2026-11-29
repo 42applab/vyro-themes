@@ -1,0 +1,13 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "var(--vyro-card)",
+      "borderStyle": "none",
+      "borderTopLeftRadius": "14px",
+      "borderTopRightRadius": "14px",
+      "borderBottomLeftRadius": "14px",
+      "borderBottomRightRadius": "14px",
+      "margin": "var(--vyro-component-margin)"
+    }
+  }
+}
