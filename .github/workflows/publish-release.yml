@@ -1,0 +1,52 @@
+name: publish release
+
+# Publishes a release under github-actions, so the release page names no person.
+# Make the release yourself first (a draft is fine): tag, title, notes and files. Then run this
+# workflow with that tag. It re-creates the release with the same tag, title, notes and files,
+# published and marked latest. The files are also kept as an artifact of the run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, for example v2.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Read the release and download its files
+        run: |
+          set -euo pipefail
+          id="$(gh api "repos/$GH_REPO/releases?per_page=100" --jq '.[] | select(.tag_name == env.TAG) | .id' | head -1)"
+          [ -n "$id" ] || { echo "::error::No release with tag $TAG"; exit 1; }
+          gh api "repos/$GH_REPO/releases/$id" > release.json
+          echo "RELEASE_ID=$id" >> "$GITHUB_ENV"
+          mkdir assets
+          jq -r '.assets[] | "\(.id) \(.name)"' release.json | while read -r aid aname; do
+            gh api -H "Accept: application/octet-stream" "repos/$GH_REPO/releases/assets/$aid" > "assets/$aname"
+          done
+          ls -l assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: assets/
+          if-no-files-found: ignore
+      - name: Re-create the release
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          jq -r '.name // env.TAG' release.json > title.txt
+          jq -r '.body // ""' release.json > notes.md
+          files=(assets/*)
+          gh api -X DELETE "repos/$GH_REPO/releases/$RELEASE_ID"
+          gh release create "$TAG" "${files[@]}" --title "$(cat title.txt)" --notes-file notes.md --latest --verify-tag
+          gh release view "$TAG" --json url,author,assets --jq '{url, author: .author.login, assets: [.assets[].name]}'
