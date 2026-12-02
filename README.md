@@ -13,7 +13,7 @@ Calm session themes for Ignition Perspective, inspired by modern product pages: 
 | `vyro-tight-light` | as vyro-light | 2px |
 | `vyro-tight-dark` | as vyro-dark | 2px |
 
-Tested on Ignition 8.1.55 and 8.3.10. Made by [42 App Lab](https://42applab.com), [MIT License](LICENSE). They pair with the [Vyro Charts](https://github.com/42applab/vyro-charts) module, whose `look` prop takes its chart colors from these themes ([live demo](https://42applab.github.io/vyro-charts/demo/)).
+Tested on Ignition 8.1.55 and 8.3.10. Made by [42 App Lab](https://42applab.com), main developer Y. Khalil, [MIT License](LICENSE). They pair with the [Vyro Charts](https://github.com/42applab/vyro-charts) module, whose `look` prop takes its chart colors from these themes ([live demo](https://42applab.com/apps/vyro/demo/)).
 
 **Download** from the [latest release](https://github.com/42applab/vyro-themes/releases/latest): `vyro-themes-1.0.0-ignition-8.1.zip` or `vyro-themes-1.0.0-ignition-8.3.zip`, ready to unzip into the Gateway's themes folder.
 
